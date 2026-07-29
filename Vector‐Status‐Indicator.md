@@ -19,3 +19,4 @@ Construction of the note vector index is finished, and the vector database is re
 - The vector construction task continues to run even when the app is minimized or the device screen is locked.
 - Frequent large-scale note edits will trigger repeated incremental updates, making the dot light up multiple times.
 - The construction and update of the vector database are fully automated and require no manual intervention.
+- To view detailed progress of vector construction, select "About" from the main menu, where the build progress of note vectors will be displayed.
