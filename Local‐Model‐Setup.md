@@ -1,4 +1,3 @@
-```markdown
 # Local Embedding Model Setup Guide
 ## Overview
 Knot integrates local vector search powered by llama.cpp. You can run semantic note linking and offline semantic search without online API services. Only GGUF embedding models are supported.
@@ -62,4 +61,3 @@ Check the status text below the model list after selection:
 | Download Button | Auto-download default multilingual-e5-small-fp32.gguf embedding model. |
 | Model Status | Ok = Valid file; abnormal = corrupted / unsupported format. |
 | Bottom Hash String | SHA256 fingerprint of the currently selected model file. |
-```
