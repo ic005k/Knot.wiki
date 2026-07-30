@@ -17,11 +17,13 @@ Users can restore the entire Knot dataset from this archive via the restore butt
 Every note is stored as an independent Markdown file with minimal granularity.
 Raw note content is never stored inside a database.
 
-## Common Industry Pain Points
-Most mainstream note applications suffer from these structural drawbacks:
-- Cloud storage is treated as primary storage, while local content works only as a cache. Loss or corruption of cloud data may lead to irreversible data loss.
-- Notes are encapsulated within databases. Database corruption, version conflicts or program crashes can make all notes unreadable.
-- Synchronization and backup share the same storage space. Users cannot clean up synchronization intermediate data without risking permanent data loss.
+### Architectural Trade-offs in Mainstream Solutions
+
+While cloud-primary and database-centric architectures have successfully optimized for real-time collaboration and server-side search, they introduce inherent structural trade-offs that Knot intentionally avoids:
+
+- **Data Ownership vs. Service Dependency:** Cloud-primary models treat remote storage as the authoritative source, reducing local content to a transient cache. While this maximizes cross-device accessibility, it creates a single point of dependency: long-term data retention becomes contingent on service continuity, account status, and provider policies, rather than user-controlled local files.
+- **Query Performance vs. Format Portability:** Encapsulating notes within proprietary databases optimizes structured queries and relational linking. However, this couples data readability directly to the application’s runtime and export tooling. Unlike standalone Markdown files, database-encapsulated notes cannot be reliably browsed, migrated, or recovered using standard filesystem tools if the application becomes unavailable or the database corrupts.
+- **Sync Convenience vs. Backup Clarity:** Many integrated synchronization solutions conflate transit state with persistent backup within the same storage namespace. This obscures the operational boundary between disposable sync artifacts and authoritative archives, making it difficult for users to safely manage storage hygiene without inadvertently risking irreversible data loss.
 
 ## Benefits of Knot’s Architecture
 1. **Local-first data ownership**
