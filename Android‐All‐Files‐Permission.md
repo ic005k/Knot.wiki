@@ -1,41 +1,44 @@
 # Android All-Files Access Permission Guide
 
 ## Why This Permission Is Required
-Knot stores all notes as independent Markdown files within an accessible local directory. Enabling **All-files access** brings these critical advantages:
-1. **Data security after uninstallation**
-If you uninstall Knot, your note files will **not be erased automatically**. Your data remains intact inside the device storage and can be recovered manually via any file manager.
-2. **Full access to local attachments**
-The app can normally load, embed and preview local image files linked inside notes.
-3. **Reliable sync & backup operations**
-Cross-device synchronization and local-to-remote full backup functions work without file read/write restrictions.
 
-> Warning: Without this permission, image previews, file attachments and backup workflows may fail unexpectedly.
+Knot is a local-first, open-source note application that stores all notes as independent Markdown files in a user-accessible shared storage directory, rather than inside the app's private sandbox. Enabling **All-files access** is essential for the following core functionalities:
 
-## General Setup Guidance
-Android manufacturers customize system settings, so menu names and paths vary across devices. You can use two universal approaches:
-1. Open Knot permission prompt, tap the jump button to enter the system settings page directly.
-2. Search for `All files access` / `Manage all files` inside your system Settings search bar (fastest method).
+1.  **User Data Ownership & Persistence**
+    Notes remain intact in device storage even after uninstalling Knot. Users can browse, edit, back up, or migrate their notes at any time using any file manager, without being locked into the app.
+2.  **Local Attachment Support**
+    The app requires read access to load and preview image files linked within notes stored in the shared directory.
+3.  **Unrestricted Sync & Backup**
+    Cross-device synchronization and full backup operations require reliable read/write access to the note storage directory without Scoped Storage limitations.
 
-### Brand-specific setting paths
-- **Stock Android / LineageOS**
-Settings → Apps → See all apps → Knot → Permissions → Files and media → Enable **Allow management of all files**
+> 🌐 **Open Source & Privacy Transparency**
+> Knot is fully open-source. There are no black boxes, hidden trackers, or undisclosed data collection. You can independently audit our source code to verify that the app **only** accesses the user-designated note storage folder and never scans, uploads, or analyzes other files on your device. Your data remains entirely under your control.
+> 🔗 Source Code: [https://github.com/ic005k/Knot]
 
-- **Xiaomi / HyperOS / MIUI**
-Settings → Privacy protection → Special permissions → All files access → Toggle on for Knot
-Alternative path: Settings → Apps → Manage apps → Knot → Permissions → Storage
+> ℹ️ **Limited Functionality Without Permission**
+> If this permission is not granted, Knot will operate in restricted mode: new notes can still be created and edited, but existing notes in shared storage cannot be loaded, image previews will be unavailable, and backup/sync features will be disabled.
 
-- **Huawei / Honor (EMUI / MagicOS)**
-Settings → Apps → Special app access → All files access → Enable Knot
-Alternative path: Settings → Apps → App management → Knot → Permissions → Storage
+## How to Grant Permission
 
-- **Samsung One UI**
-Settings → Apps → Knot → Permissions → Files and media → **Allow management of all files**
-If hidden: Tap the menu icon ⋮ → Special access → All files access
+Android settings vary significantly across manufacturers. We recommend the following methods in order of reliability:
 
-- **OPPO / Realme / OnePlus (ColorOS / OxygenOS)**
-Settings → Privacy → Permission manager → Storage → Knot → Allow all file access
-Alternative path: Settings → App management → Knot → Permissions
+### Method 1: In-App Shortcut (Recommended)
+Open Knot → Go to Settings → Tap **"Grant All-Files Access"** → Follow the system prompt to enable directly.
 
-## Common Troubleshooting
-- After enabling permission, fully close and restart Knot to apply changes.
-- Some system optimization tools may revoke permissions in the background; please add Knot to the whitelist.
+### Method 2: System Settings Search (Fastest Manual Method)
+Open device **Settings** → Use the search bar at the top → Search for `All files access` or `Manage all files` → Enable for Knot.
+
+### Manufacturer-Specific Paths (Reference)
+*Paths may vary by OS version. Use Method 2 if the path below doesn't match.*
+
+-   **Stock Android / LineageOS:** Settings → Apps → See all apps → Knot → Permissions → Files and media → Allow management of all files
+-   **Xiaomi / HyperOS / MIUI:** Settings → Privacy protection → Special permissions → All files access → Knot
+-   **Huawei / Honor:** Settings → Apps → Special app access → All files access → Knot
+-   **Samsung One UI:** Settings → Apps → Knot → Permissions → Files and media → Allow management of all files
+-   **OPPO / OnePlus / Realme:** Settings → Privacy → Permission manager → Storage → Knot → Allow all file access
+
+## Troubleshooting
+
+-   **Changes not taking effect?** Fully close Knot (swipe away from recent apps) and restart after granting permission.
+-   **Permission revoked automatically?** Some battery optimization or security tools may reset permissions. Please add Knot to the whitelist in your device's battery optimizer and security app.
+-   **Can't find the setting?** Ensure your device is running Android 11 or later. On Android 10 and below, standard storage permission is sufficient.
